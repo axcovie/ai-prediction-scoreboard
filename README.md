@@ -1,6 +1,6 @@
 # AI Prediction Scoreboard
 
-Dated, public AI predictions from tech CEOs, graded against what happened, with sources. Telem Monitors watch for new predictions and for evidence on open ones. A person approves every change before it reaches the public board.
+Dated, public AI predictions from tech CEOs, graded against what happened, with sources. Telem Monitors watch for new predictions and for evidence on open ones.
 
 ## Deploy to Vercel (about 10 minutes)
 
