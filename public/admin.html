@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review queue</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+:root{color-scheme:dark;--bg:#111315;--paper:#1a1c1f;--ink:#ebe9e4;--mute:#9da1a8;--line:#2b2e33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}
+p.note{color:var(--mute);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btns{display:flex;gap:8px;margin-top:14px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg{color:var(--mute);margin-top:8px;min-height:1.5em}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Review queue</h1>
+  <p class="note">Findings from Telem Monitors. Open the source before approving: nothing changes on the public board until you do.</p>
+  <form id="auth" class="card">
+    <label for="tok">Admin token</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="ADMIN_TOKEN">
+    <div class="btns"><button class="go" type="submit">Load queue</button></div>
+  </form>
+  <section class="card" id="syncbox" hidden>
+    <h2>Update from Telem</h2>
+    <p class="note" style="margin:0">Pulls everything the monitors found since your last sync into the queue below, and keeps the monitors alive for another 30 days. Sync at least once a month.</p>
+    <div class="btns"><button class="go" type="button" id="sync">Sync now</button></div>
+    <p class="msg" id="syncmsg"></p>
+  </section>
+  <div id="out"></div>
+</main>
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  let token = '';
+  try { token = sessionStorage.getItem('adm') || ''; } catch (e) {}
+  document.getElementById('tok').value = token;
+  const api = (opts = {}) => fetch('/api/admin/queue', {...opts, headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'}});
+
+  async function load() {
+    const out = document.getElementById('out');
+    const r = await api();
+    if (!r.ok) { out.innerHTML = `<p class="msg">${r.status === 401 ? 'Wrong token.' : 'Could not load the queue (' + r.status + ').'}</p>`; return; }
+    document.getElementById('syncbox').hidden = false;
+    const {drafts} = await r.json();
+    if (!drafts.length) { out.innerHTML = '<p class="msg">Queue is empty.</p>'; return; }
+    out.innerHTML = drafts.map(d => d.type === 'verdict' ? `
+      <form class="card" data-id="${esc(d.id)}">
+        <h2>Possible verdict: ${esc(d.prediction_id)}</h2>
+        <p>Telem suggests <b>${esc(d.suggested_status)}</b>. Source: <a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${esc(d.url || 'none')}</a></p>
+        <div class="row">
+          <div><label>Status</label><select name="status">${['hit','partly','missed','unclear','open'].map(s => `<option ${s === d.suggested_status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+          <div><label>Resolved on</label><input name="resolved_on" type="date" value="${esc(d.evidence_date || '')}"></div>
+        </div>
+        <label>What happened (one sentence, shown in the evidence timeline)</label><textarea name="evidence_text" required></textarea>
+        <div class="row">
+          <div><label>Source URL</label><input name="url" value="${esc(d.url || '')}" required></div>
+          <div><label>Source name</label><input name="source_label" placeholder="e.g. Reuters" required></div>
+        </div>
+        <label>Our call (why this grade, shown publicly)</label><textarea name="reasoning" required></textarea>
+        <label><input type="checkbox" name="self_reported" style="width:auto"> Only the company itself confirms this</label>
+        <div class="btns"><button class="go" name="approve">Approve</button><button name="reject" formnovalidate>Reject</button></div>
+        <p class="msg"></p>
+      </form>` : `
+      <form class="card" data-id="${esc(d.id)}">
+        <h2>New prediction from ${esc(d.person)}</h2>
+        <p>Found: “${esc(d.claim)}” · Source: <a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${esc(d.url)}</a></p>
+        <label>Claim, in plain words</label><textarea name="claim" required>${esc(d.claim)}</textarea>
+        <label>Exact quote (under 15 words)</label><input name="quote">
+        <div class="row">
+          <div><label>Said on</label><input name="said_on" type="date" value="${esc(d.said_on || '')}"></div>
+          <div><label>Where</label><input name="where" placeholder="Event or outlet"></div>
+        </div>
+        <div class="row">
+          <div><label>Deadline</label><input name="deadline" type="date" required></div>
+          <div><label>Deadline as they put it</label><input name="deadline_label" value="${esc(d.deadline_text || '')}"></div>
+        </div>
+        <div class="row">
+          <div><label>Company id (for the logo)</label><input name="company" placeholder="e.g. openai"></div>
+          <div><label>Source name</label><input name="source_label" placeholder="e.g. Bloomberg"></div>
+        </div>
+        <div class="btns"><button class="go" name="approve">Add to board</button><button name="reject" formnovalidate>Reject</button></div>
+        <p class="msg"></p>
+      </form>`).join('');
+  }
+
+  document.getElementById('auth').addEventListener('submit', e => {
+    e.preventDefault(); token = document.getElementById('tok').value.trim();
+    try { sessionStorage.setItem('adm', token); } catch (err) {}
+    load();
+  });
+  document.getElementById('out').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, action = e.submitter?.name || 'approve';
+    const edits = Object.fromEntries([...new FormData(f)].filter(([, v]) => v !== ''));
+    edits.self_reported = f.self_reported?.checked || false;
+    const msg = f.querySelector('.msg');
+    const r = await api({method: 'POST', body: JSON.stringify({id: f.dataset.id, action, edits})});
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { msg.textContent = action === 'approve' ? 'Approved. The board updates within 5 minutes.' : 'Rejected.'; f.querySelectorAll('button').forEach(b => b.disabled = true); }
+    else msg.textContent = j.error || 'Failed (' + r.status + ')';
+  });
+  document.getElementById('sync').addEventListener('click', async e => {
+    const b = e.target, m = document.getElementById('syncmsg');
+    b.disabled = true; m.textContent = 'Syncing…';
+    try {
+      const r = await fetch('/api/admin/sync', {method: 'POST', headers: {Authorization: 'Bearer ' + token}});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) m.textContent = j.error || 'Sync failed (' + r.status + ')';
+      else {
+        m.textContent = `${j.queued} new finding${j.queued === 1 ? '' : 's'}. ${j.renewed} monitor${j.renewed === 1 ? '' : 's'} renewed.` +
+          (j.ended && j.ended.length ? ` ${j.ended.length} had ended: run npm run setup-monitors to recreate them.` : '');
+        load();
+      }
+    } catch (err) { m.textContent = 'Sync failed: ' + err.message; }
+    b.disabled = false;
+  });
+  if (token) load();
+}
+</script>
+</body>
+</html>

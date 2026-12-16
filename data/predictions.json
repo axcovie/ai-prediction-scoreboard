@@ -1,0 +1,519 @@
+{
+  "updated": "2026-12-16",
+  "companies": [
+    {
+      "id": "tesla",
+      "name": "Tesla"
+    },
+    {
+      "id": "xai",
+      "name": "xAI (now SpaceXAI)"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic"
+    },
+    {
+      "id": "meta",
+      "name": "Meta"
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce"
+    },
+    {
+      "id": "nvidia",
+      "name": "Nvidia"
+    },
+    {
+      "id": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft AI"
+    }
+  ],
+  "people": [
+    {
+      "id": "musk",
+      "name": "Elon Musk",
+      "role": "CEO, Tesla and SpaceX",
+      "handle": "@elonmusk",
+      "monitor_query": "Elon Musk makes a new public prediction with a timeline about AI, robotaxis or humanoid robots"
+    },
+    {
+      "id": "altman",
+      "name": "Sam Altman",
+      "role": "CEO, OpenAI",
+      "handle": "@sama",
+      "monitor_query": "Sam Altman makes a new public prediction with a timeline about AI capabilities or AGI"
+    },
+    {
+      "id": "amodei",
+      "name": "Dario Amodei",
+      "role": "CEO, Anthropic",
+      "handle": "@AnthropicAI",
+      "monitor_query": "Dario Amodei makes a new public prediction with a timeline about AI capabilities, coding or jobs"
+    },
+    {
+      "id": "zuckerberg",
+      "name": "Mark Zuckerberg",
+      "role": "CEO, Meta",
+      "handle": "@finkd",
+      "monitor_query": "Mark Zuckerberg makes a new public prediction with a timeline about AI agents or superintelligence"
+    },
+    {
+      "id": "benioff",
+      "name": "Marc Benioff",
+      "role": "CEO, Salesforce",
+      "handle": "@Benioff",
+      "monitor_query": "Marc Benioff makes a new public prediction with a timeline about AI agents"
+    },
+    {
+      "id": "huang",
+      "name": "Jensen Huang",
+      "role": "CEO, Nvidia",
+      "handle": "@nvidia",
+      "monitor_query": "Jensen Huang makes a new public prediction with a timeline about AI or AGI"
+    },
+    {
+      "id": "hassabis",
+      "name": "Demis Hassabis",
+      "role": "CEO, Google DeepMind",
+      "handle": "@demishassabis",
+      "monitor_query": "Demis Hassabis makes a new public prediction with a timeline about AGI or AI capabilities"
+    },
+    {
+      "id": "suleyman",
+      "name": "Mustafa Suleyman",
+      "role": "CEO, Microsoft AI",
+      "handle": "@mustafasuleyman",
+      "monitor_query": null
+    }
+  ],
+  "predictions": [
+    {
+      "id": "musk-million-robotaxis-2020",
+      "person": "musk",
+      "company": "tesla",
+      "claim": "Over a million Tesla robotaxis on the road in 2020.",
+      "quote": "next year for sure, we'll have over a million robotaxis on the road",
+      "said_on": "2019-04-22",
+      "where": "Tesla Autonomy Day",
+      "said_source": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2019/04/22/elon-musk-says-tesla-robotaxis-will-hit-the-market-next-year.html"
+      },
+      "deadline": "2020-12-31",
+      "deadline_label": "End of 2020",
+      "status": "missed",
+      "resolved_on": "2020-12-31",
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2019-04-22",
+          "text": "On the same stage, Musk told investors that he is sometimes late but gets it done.",
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/business/autos/musk-claims-tesla-will-have-1-million-robotaxis-roads-next-n997416"
+        },
+        {
+          "date": "2020-12-12",
+          "text": "With the year almost over, Tesla was running no robotaxi service anywhere.",
+          "label": "The Drive",
+          "url": "https://www.thedrive.com/news/38129/elon-musk-promised-1-million-tesla-robotaxis-by-the-end-of-2020-where-are-they"
+        },
+        {
+          "date": "2026-02-16",
+          "text": "Tesla's first robotaxi service launched in Austin in June 2025. Eight months later it had about 42 cars.",
+          "label": "Electrek",
+          "url": "https://electrek.co/2026/02/16/tesla-robotaxi-status-check-8-months-in/"
+        }
+      ],
+      "reasoning": "The deadline was the end of 2020. No Tesla robotaxi service existed then, let alone a million cars. The first service started four and a half years later.",
+      "monitor_query": null
+    },
+    {
+      "id": "musk-robotaxi-half-us-2025",
+      "person": "musk",
+      "company": "tesla",
+      "claim": "Tesla robotaxi service available to half the US population by the end of 2025.",
+      "quote": "probably half the population of the U.S. by the end of the year",
+      "said_on": "2025-07-23",
+      "where": "Tesla Q2 2025 earnings call",
+      "said_source": {
+        "label": "CleanTechnica",
+        "url": "https://cleantechnica.com/2025/12/16/tesla-vs-waymo-continued-elon-musks-big-2025-robotaxi-miss/"
+      },
+      "deadline": "2025-12-31",
+      "deadline_label": "End of 2025",
+      "status": "missed",
+      "resolved_on": "2025-12-31",
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-07-23",
+          "text": "On the same call he added a condition: 'assuming we have regulatory approvals.'",
+          "label": "CleanTechnica",
+          "url": "https://cleantechnica.com/2025/12/16/tesla-vs-waymo-continued-elon-musks-big-2025-robotaxi-miss/"
+        },
+        {
+          "date": "2025-12-31",
+          "text": "At year end, Tesla's service operated in Austin and the San Francisco Bay Area.",
+          "label": "InsideEVs",
+          "url": "https://insideevs.com/news/783157/musk-promises-2025-eoy-robotaxis/"
+        },
+        {
+          "date": "2026-02-16",
+          "text": "A status check found none of the 2025 goals were met: 500 cars in Austin, half the US covered, unsupervised rides, and 8 to 10 cities.",
+          "label": "Electrek",
+          "url": "https://electrek.co/2026/02/16/tesla-robotaxi-status-check-8-months-in/"
+        }
+      ],
+      "reasoning": "Two metro areas is far short of half the US population. Allowing for the regulatory condition doesn't close a gap that size.",
+      "monitor_query": null
+    },
+    {
+      "id": "musk-smarter-than-any-human-2025",
+      "person": "musk",
+      "company": "xai",
+      "claim": "AI smarter than any single human around the end of 2025.",
+      "quote": "smarter than any one human probably around the end of next year",
+      "said_on": "2024-04-08",
+      "where": "Interview with Nicolai Tangen on X",
+      "said_source": {
+        "label": "Fortune",
+        "url": "https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/"
+      },
+      "deadline": "2025-12-31",
+      "deadline_label": "Around end of 2025",
+      "status": "unclear",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2024-04-08",
+          "text": "In the same interview he predicted AI would be smarter than all humans combined within five years.",
+          "label": "Fortune",
+          "url": "https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/"
+        }
+      ],
+      "reasoning": "The deadline has passed, but there is no agreed test for 'smarter than any one human', so we don't grade it. His hedges ('my guess', 'probably') are part of the claim. The five-year version comes due in 2029.",
+      "monitor_query": null
+    },
+    {
+      "id": "altman-research-intern-2026",
+      "person": "altman",
+      "company": "openai",
+      "claim": "An intern-level automated AI research assistant at OpenAI by September 2026.",
+      "quote": "an intern-level AI research assistant",
+      "said_on": "2025-10-28",
+      "where": "OpenAI livestream",
+      "said_source": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"
+      },
+      "deadline": "2026-09-30",
+      "deadline_label": "September 2026",
+      "status": "hit",
+      "resolved_on": "2026-09-06",
+      "self_reported": true,
+      "evidence": [
+        {
+          "date": "2025-10-30",
+          "text": "Altman described it as an internal goal and wrote that OpenAI 'may totally fail at this goal.'",
+          "label": "Gigazine",
+          "url": "https://gigazine.net/gsc_news/en/20251030-openai-ai-research/"
+        },
+        {
+          "date": "2026-09-06",
+          "text": "OpenAI said it had reached the goal by its own measurements. It defined the intern as a system that does well-defined research tasks under human direction.",
+          "label": "eWeek",
+          "url": "https://www.eweek.com/news/openai-ai-research-intern-agent-workdays/"
+        }
+      ],
+      "reasoning": "OpenAI announced on time that it met its own goal, so this is a hit. It's marked self-reported because OpenAI wrote the definition and did the measuring, and we found no independent check.",
+      "monitor_query": null
+    },
+    {
+      "id": "altman-ai-researcher-2028",
+      "person": "altman",
+      "company": "openai",
+      "claim": "A true automated AI researcher at OpenAI by March 2028.",
+      "quote": "by March 2028, we have a legitimate AI researcher",
+      "said_on": "2025-10-28",
+      "where": "OpenAI livestream",
+      "said_source": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"
+      },
+      "deadline": "2028-03-31",
+      "deadline_label": "March 2028",
+      "status": "open",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2026-09-06",
+          "text": "Announcing the research intern, OpenAI said it was making 'strong progress' toward this goal.",
+          "label": "Engadget",
+          "url": "https://engadget.com/2251859/openai-says-it-reached-its-goal-of-creating-an-automated-research-intern/"
+        }
+      ],
+      "reasoning": "Not due until March 2028. A Telem monitor watches for an announcement or reporting either way.",
+      "monitor_query": "OpenAI announces it has built a fully automated AI researcher"
+    },
+    {
+      "id": "amodei-90-percent-code",
+      "person": "amodei",
+      "company": "anthropic",
+      "claim": "AI writing 90% of code within 3 to 6 months.",
+      "quote": "3 to 6 months, where AI is writing 90% of the code",
+      "said_on": "2025-03-10",
+      "where": "Council on Foreign Relations",
+      "said_source": {
+        "label": "Fortune",
+        "url": "https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/"
+      },
+      "deadline": "2025-09-10",
+      "deadline_label": "Sept 2025 (6 months)",
+      "status": "partly",
+      "resolved_on": "2025-09-10",
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-03-10",
+          "text": "In the same answer he said that in 12 months 'we may be' in a world where AI writes essentially all code.",
+          "label": "Fortune",
+          "url": "https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/"
+        },
+        {
+          "date": null,
+          "text": "Six months on, enterprises were using more AI-written code, but nothing like 90% across the industry.",
+          "label": "ITPro",
+          "url": "https://www.itpro.com/technology/artificial-intelligence/anthropic-ceo-dario-amodei-ai-generated-code",
+          "date_label": "Late 2025"
+        },
+        {
+          "date": null,
+          "text": "Amodei said 90% held on many Anthropic teams, 'not uniformly.' An outside analysis estimated the company-wide figure nearer 50%.",
+          "label": "Redwood Research",
+          "url": "https://blog.redwoodresearch.org/p/is-90-of-code-at-anthropic-being",
+          "date_label": "Late 2025"
+        }
+      ],
+      "reasoning": "At the six-month mark, 90% was true on some teams at Anthropic but not company-wide or across the industry. That's a narrower version of the claim, so it gets partly.",
+      "monitor_query": null
+    },
+    {
+      "id": "amodei-entry-level-jobs",
+      "person": "amodei",
+      "company": "anthropic",
+      "claim": "AI could wipe out half of entry-level white-collar jobs and push unemployment to 10 to 20% within 1 to 5 years.",
+      "quote": "half of all entry-level white-collar jobs",
+      "said_on": "2025-05-28",
+      "where": "Axios interview",
+      "said_source": {
+        "label": "Axios",
+        "url": "https://axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic"
+      },
+      "deadline": "2030-05-28",
+      "deadline_label": "By May 2030 (1–5 years)",
+      "status": "open",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-05-29",
+          "text": "Economists quoted in response doubted the timeline, noting that AI chatbots had not yet shown up in employment data.",
+          "label": "The Register",
+          "url": "https://theregister.com/2025/05/29/anthropic_ceo_ai_job_threat/"
+        },
+        {
+          "date": null,
+          "text": "At Davos, Demis Hassabis said he didn't think it would happen that fast.",
+          "label": "Towards AI",
+          "url": "https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1",
+          "date_label": "Jan 2026"
+        }
+      ],
+      "reasoning": "Due by May 2030. He framed it as something that 'could' happen. The grade will rest on official unemployment and hiring data, not headlines.",
+      "monitor_query": "New official data shows US unemployment or entry-level white-collar employment changing because of AI"
+    },
+    {
+      "id": "zuckerberg-midlevel-engineer-2025",
+      "person": "zuckerberg",
+      "company": "meta",
+      "claim": "Meta and others would have an AI that works like a mid-level engineer who writes code, in 2025.",
+      "quote": "a sort of mid-level engineer at your company that can write code",
+      "said_on": "2025-01-10",
+      "where": "The Joe Rogan Experience",
+      "said_source": {
+        "label": "ITPro",
+        "url": "https://www.itpro.com/software/development/a-sign-of-things-to-come-in-software-development-mark-zuckerberg-says-ai-will-be-doing-the-work-of-mid-level-engineers-this-year-and-hes-not-the-only-big-tech-exec-predicting-the-end-of-the-profession"
+      },
+      "deadline": "2025-12-31",
+      "deadline_label": "During 2025 ('probably')",
+      "status": "missed",
+      "resolved_on": "2025-12-31",
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-04-29",
+          "text": "He made a related prediction to Dwarkesh Patel: AI agents would write most of Meta's code within 12 to 18 months.",
+          "label": "Engadget",
+          "url": "https://engadget.com/ai/mark-zuckerberg-predicts-ai-will-write-most-of-metas-code-within-12-to-18-months-213851646.html"
+        },
+        {
+          "date": "2026-07-02",
+          "text": "At an internal town hall he said agent development 'hasn't really accelerated in the way that we expected.'",
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/zuckerberg-meta-ai-agent-progress-slower-than-expected"
+        }
+      ],
+      "reasoning": "We found no public evidence that Meta had an AI doing mid-level engineering work in 2025, and by mid-2026 Zuckerberg said agent progress was behind his own expectations. He said 'probably', but the year passed without it.",
+      "monitor_query": null
+    },
+    {
+      "id": "benioff-billion-agents",
+      "person": "benioff",
+      "company": "salesforce",
+      "claim": "One billion Agentforce AI agents deployed within a year, by the end of 2025.",
+      "quote": "a billion agents with our customers in the next 12 months",
+      "said_on": "2024-09-20",
+      "where": "Dreamforce 2024 coverage",
+      "said_source": {
+        "label": "Fortune",
+        "url": "https://fortune.com/2024/09/20/salesforce-ceo-marc-benioff-ai-agents-dreamforce/"
+      },
+      "deadline": "2025-12-31",
+      "deadline_label": "End of 2025",
+      "status": "unclear",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-06-30",
+          "text": "Salesforce said it was on track for a billion agents by year end, with about 5,000 customers using them.",
+          "label": "Demand Gen Report",
+          "url": "https://www.demandgenreport.com/industry-news/news-brief/salesforces-benioff-everything-has-changed-with-ai/49816/"
+        },
+        {
+          "date": "2026-02-26",
+          "text": "Full-year results reported 2.4 billion 'agentic work units' and $800M in Agentforce annual revenue, but no count of deployed agents.",
+          "label": "Mi3",
+          "url": "https://www.mi-3.com.au/26-02-2026/salesforce-starts-counting-ai-work-not-hype-24bn-agentic-work-units-20-trillion-tokens"
+        }
+      ],
+      "reasoning": "Work units count tasks, not agents, and Salesforce hasn't published a deployed-agent number to check against the goal. Without that number we can't call it either way.",
+      "monitor_query": "Salesforce reports the total number of AI agents deployed on Agentforce"
+    },
+    {
+      "id": "huang-pass-every-test",
+      "person": "huang",
+      "company": "nvidia",
+      "claim": "AI will do well on every test you can think of within five years, if AGI is defined that way.",
+      "quote": "in five years time, we'll do well on every single one",
+      "said_on": "2024-03-01",
+      "where": "Stanford SIEPR Economic Summit",
+      "said_source": {
+        "label": "Fox Business",
+        "url": "https://www.foxbusiness.com/technology/nvidia-ceo-jensen-huang-says-ai-could-pass-most-human-tests-5-years"
+      },
+      "deadline": "2029-03-01",
+      "deadline_label": "March 2029",
+      "status": "open",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2024-03-19",
+          "text": "At GTC he narrowed it to a defined set of tests where software does 'maybe 8% better than most people.'",
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2024/03/19/agi-and-hallucinations/amp/"
+        }
+      ],
+      "reasoning": "Due March 2029. It will be graded against his own framing: strong scores on a broad set of human exams, not a general AGI claim.",
+      "monitor_query": null
+    },
+    {
+      "id": "hassabis-agi-5-10-years",
+      "person": "hassabis",
+      "company": "google-deepmind",
+      "claim": "AGI will start to emerge in the next five to ten years.",
+      "quote": "over the next five to 10 years",
+      "said_on": "2025-03-17",
+      "where": "Briefing at DeepMind, London",
+      "said_source": {
+        "label": "NBC News",
+        "url": "https://www.nbcnews.com/business/business-news/ai-can-match-humans-task-will-five-10-years-google-deepmind-ceo-says-rcna196771"
+      },
+      "deadline": "2030-03-17",
+      "deadline_label": "2030–2035 (earliest end shown)",
+      "status": "open",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2025-12-04",
+          "text": "He repeated it: 'I think we're like 5 to 10 years away.'",
+          "label": "Axios",
+          "url": "https://www.axios.com/2025/12/05/ai-deepmind-hassabis-gemini"
+        },
+        {
+          "date": null,
+          "text": "At Davos he put it at a 50% chance by 2030.",
+          "label": "Towards AI",
+          "url": "https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1",
+          "date_label": "Jan 2026"
+        },
+        {
+          "date": "2026-05-26",
+          "text": "After Google I/O he said AGI could arrive in four years or sooner.",
+          "label": "Axios",
+          "url": "https://www.axios.com/2026/05/26/deepmind-ceo-demis-hassabis"
+        }
+      ],
+      "reasoning": "The window runs from 2030 to 2035, and the countdown uses the early end. His estimates have been getting slightly earlier over time.",
+      "monitor_query": null
+    },
+    {
+      "id": "suleyman-white-collar-2027",
+      "person": "suleyman",
+      "company": "microsoft",
+      "claim": "Most tasks in computer-based white-collar work fully automated by AI within 12 to 18 months.",
+      "quote": "most of those tasks will be fully automated by an AI",
+      "said_on": "2026-02-11",
+      "where": "Financial Times interview",
+      "said_source": {
+        "label": "Business Insider",
+        "url": "https://www.businessinsider.com/microsoft-ai-ceo-mustafa-suleyman-white-collar-tasks-automation-prediction-2026-2"
+      },
+      "deadline": "2027-08-11",
+      "deadline_label": "Aug 2027 (18 months)",
+      "status": "open",
+      "resolved_on": null,
+      "self_reported": false,
+      "evidence": [
+        {
+          "date": "2026-06-09",
+          "text": "He said he meant tasks, not jobs, and that automating tasks does not mean a role goes away.",
+          "label": "The Verge",
+          "url": "https://www.theverge.com/tech/946879/microsoft-mustafa-suleyman-ai-white-collar-jobs"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "He gave a looser forecast: AI beats humans on 'many, if not most' digital knowledge tasks, likely in 2027 and certainly by 2028.",
+          "label": "Fortune",
+          "url": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
+        }
+      ],
+      "reasoning": "Due August 2027, at the long end of his range. We'll grade the original claim, which was that most tasks would be fully automated, not the softer December version.",
+      "monitor_query": null
+    }
+  ]
+}

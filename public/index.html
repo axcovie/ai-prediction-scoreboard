@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Prediction Scoreboard</title>
+<meta name="claude:search" content="A scoreboard of dated predictions by AI and tech leaders, each laid out like a case file: who said it and where, the deadline, a dated timeline of what happened with a source on every entry, and a plain-language ruling of hit, partly, missed, can't call, or still open. Also called a prediction tracker, forecast ledger, or claim chowder board.">
+<meta name="description" content="Dated AI predictions from tech leaders, checked against what happened, with a source for every step.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Prediction Scoreboard">
+<meta property="og:title" content="AI Prediction Scoreboard">
+<meta property="og:description" content="What AI's leaders said would happen, by when, and what actually happened.">
+<meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Prediction Scoreboard: dated claims from tech leaders, checked against what happened.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: each prediction is a record in a system log: the claim, the dated evidence entries, the ruling.
+   COLOUR: always dark, near-black; blue and rust accents from the Telem mark; rulings in green, ochre, red, grey and blue.
+   TYPE: JetBrains Mono for titles, quotes, labels and dates; Geist for sentences you read.
+   LAYOUT: title with Telem badge top right, toolbar, "Ruled" and "Still open"; claim on the left, evidence log and ruling on the right. */
+:root{color-scheme:dark;--bg:#0b0e13;--card:#11151c;--ink:#e3e8ef;--mute:#93a0b0;--line:#252d39;--blue:#7ea6ff;--rust:#e58a6c;--hit:#45d38a;--partly:#e6b450;--missed:#ff6b74;--unclear:#9aa6b5;--open:var(--blue);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}
+body{background:none}
+.top h1,.top p,.sec>h2,.sec>p,.tools label,.rubric,.foot{text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg)} /* keeps text clear of the moving lines */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#field{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#7ea6ff12 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#7ea6ff12 1px,transparent 1px) 0 0/32px 32px}
+a{color:inherit;text-underline-offset:3px}
+select,button{font:inherit;color:inherit}
+::selection{background:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:start;padding-block:clamp(20px,3vw,36px) 12px}
+.built{grid-column:2;grid-row:1;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:4px;border:1px solid var(--line);background:#e3e8ef;color:#10151c;text-decoration:none;font:600 13px/1.2 var(--mono);min-height:44px;white-space:nowrap}
+.built:hover{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
+.built i{width:26px;height:26px;border-radius:4px;background:#10151c;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.top h1{grid-column:1;grid-row:1;margin:0;font:700 clamp(27px,4.4vw,44px)/1.12 var(--mono);letter-spacing:-.045em;text-wrap:balance}
+.cur{position:absolute;width:.5em;height:.82em;margin:.17em 0 0 .16em;background:var(--rust);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.top p{grid-column:1/-1;margin:0;color:var(--mute);max-width:64ch;font-size:17px}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.built{grid-column:1;justify-self:end}.top h1{grid-row:2}}
+</style>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="wrap top">
+  <h1>AI Prediction Scoreboard<span class="cur"></span></h1>
+  <p>What the people running AI's biggest companies said would happen, and by when. Each one has a dated record of what actually happened, a source for every entry, and a plain ruling.</p>
+  <a class="built" href="https://telem.ai" target="_blank" rel="noopener"><i aria-hidden="true">T</i>Built with Telem Monitors ↗</a>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:3px;background:transparent;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink);background:#7ea6ff1f}
+.seg button[aria-pressed=true]{background:var(--blue);color:#0b0e13}
+.tools label{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+.tools select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+@media(max-width:480px){.seg button{padding:0 12px}}
+</style>
+<div class="wrap"><div class="tools">
+  <div class="seg" id="seg" role="group" aria-label="Show">
+    <button type="button" data-v="all" aria-pressed="true">All</button>
+    <button type="button" data-v="ruled" aria-pressed="false">Ruled</button>
+    <button type="button" data-v="open" aria-pressed="false">Still open</button>
+  </div>
+  <label for="who">Person <select id="who"><option value="">Everyone</option></select></label>
+</div></div>
+
+<style>
+.sec h2{margin:36px 0 4px;font:700 22px/1.2 var(--mono);letter-spacing:-.03em}
+.sec>p{margin:0 0 16px;color:var(--mute)}
+.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--card) 90%,transparent);margin-bottom:18px;overflow:hidden;scroll-margin-top:16px}
+.case{transition:border-color .2s,box-shadow .2s}
+.case:hover{border-color:#7ea6ff80;box-shadow:0 0 36px #7ea6ff1c}
+.case:target{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+.claimside{padding:20px 20px 22px}
+.by{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:4px;flex:none;object-fit:cover;object-position:center 18%;background:var(--line)}
+.av.fb{display:grid;place-items:center;font:700 18px/1 var(--mono);color:#fff}
+.by b{display:block;font-size:17px;line-height:1.2}
+.by small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.logo{margin-left:auto;display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 10px 0 8px;border-radius:4px;border:1px solid var(--line);background:#fff;color:#2b2e33;font-size:13px;font-weight:600;white-space:nowrap}
+.logo img{height:20px;width:auto;max-width:96px;object-fit:contain;flex:none}
+.logo.word img{max-width:120px}
+.logo.text{background:transparent;color:var(--mute);padding:0 10px}
+blockquote{margin:20px 0 10px;font:600 clamp(18px,2vw,21px)/1.42 var(--mono);letter-spacing:-.03em;text-wrap:pretty}
+.claim{margin:0;color:var(--mute);font-size:15px}
+.track{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.track li{padding:12px 12px 0 0;font-size:14px}
+.track li+li{padding-left:12px;border-left:1px solid var(--line)}
+.track small{display:block;color:var(--mute);font-size:12.5px}
+.track strong{display:block;font:600 14px/1.45 var(--mono);letter-spacing:-.03em}
+.ruleside{padding:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.badge{align-self:flex-start;flex:none;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:3px;border:1px solid transparent;font:700 13px/1.4 var(--mono);color:#0b0e13;white-space:nowrap}
+.badge.hit{background:var(--hit)}.badge.partly{background:var(--partly)}.badge.missed{background:var(--missed)}
+.badge.unclear{background:transparent;color:var(--unclear);border:1px dashed var(--unclear)}
+.badge.open{background:transparent;color:var(--open);border-color:var(--open)}
+.badge small{font-weight:500;font-size:12px}
+h3{margin:0 0 10px;font:600 13px/1.3 var(--mono);color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 14px;padding:10px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl time{font:500 12.5px/1.8 var(--mono);letter-spacing:-.03em;color:var(--blue)}
+.tl p{margin:0;font-size:15px;line-height:1.5}
+.tl a{font-size:13px;color:var(--mute);white-space:nowrap}
+.call{padding:14px 16px;border-radius:4px;background:var(--bg);border:1px solid var(--line);margin-top:auto}
+.call p{margin:0;font-size:15px}
+.none{color:var(--mute);font-size:15px;margin:0}
+.empty{color:var(--mute);padding:30px 0}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.ruleside{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:480px){.claimside,.ruleside{padding:16px}.by{flex-wrap:wrap}.by>div{flex:1 1 calc(100% - 64px)}.logo{margin-left:64px}.tl li{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:minmax(0,1fr)}.track li+li{border-left:0;padding-left:0}}
+</style>
+<p class="sr" id="said" role="status"></p>
+<main class="wrap" id="main"></main>
+
+<style>
+.rubric{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;padding-block:clamp(40px,6vw,64px) 40px;border-top:1px solid var(--line);margin-top:28px}
+.rubric h2{margin:0 0 12px;font:700 20px/1.2 var(--mono);letter-spacing:-.03em}
+.rubric dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.rubric dt{font:700 14px/1.75 var(--mono);white-space:nowrap}.rubric dd{margin:0;color:var(--mute)}
+.rubric p{margin:0 0 10px;color:var(--mute);max-width:60ch}
+.foot{border-top:1px solid var(--line);padding-block:18px 32px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:820px){.rubric{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap rubric">
+  <div>
+    <h2>How rulings work</h2>
+    <dl>
+      <dt style="color:var(--hit)">Hit</dt><dd>It happened by the deadline, as stated. Marked "self-reported" when only the company itself confirms it.</dd>
+      <dt style="color:var(--partly)">Partly</dt><dd>It happened in a narrower form, or only in some places.</dd>
+      <dt style="color:var(--missed)">Missed</dt><dd>The deadline passed and it clearly didn't happen.</dd>
+      <dt style="color:var(--unclear)">Can't call</dt><dd>The deadline passed, but there's no agreed way to check it or the numbers were never published.</dd>
+      <dt style="color:var(--open)">Still open</dt><dd>The deadline hasn't arrived.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Ground rules</h2>
+    <p>Only predictions with a date and a public source. Each claim is judged as it was said, with words like "probably" and "could" kept in. Every person and company gets the same treatment.</p>
+    <p><a href="https://telem.ai">Telem Monitors</a> look for new predictions and new evidence. A person checks every finding against its source before a ruling changes. Corrections with a link get priority.</p>
+  </div>
+</section>
+<footer class="wrap foot"><span id="updated"></span><a href="https://telem.ai" target="_blank" rel="noopener">Built with Telem Monitors ↗</a></footer>
+
+<script type="application/json" id="seed">{"updated":"2026-12-16","companies":[{"id":"tesla","name":"Tesla"},{"id":"xai","name":"xAI (now SpaceXAI)"},{"id":"openai","name":"OpenAI"},{"id":"anthropic","name":"Anthropic"},{"id":"meta","name":"Meta"},{"id":"salesforce","name":"Salesforce"},{"id":"nvidia","name":"Nvidia"},{"id":"google-deepmind","name":"Google DeepMind"},{"id":"microsoft","name":"Microsoft AI"}],"people":[{"id":"musk","name":"Elon Musk","role":"CEO, Tesla and SpaceX","handle":"@elonmusk","monitor_query":"Elon Musk makes a new public prediction with a timeline about AI, robotaxis or humanoid robots"},{"id":"altman","name":"Sam Altman","role":"CEO, OpenAI","handle":"@sama","monitor_query":"Sam Altman makes a new public prediction with a timeline about AI capabilities or AGI"},{"id":"amodei","name":"Dario Amodei","role":"CEO, Anthropic","handle":"@AnthropicAI","monitor_query":"Dario Amodei makes a new public prediction with a timeline about AI capabilities, coding or jobs"},{"id":"zuckerberg","name":"Mark Zuckerberg","role":"CEO, Meta","handle":"@finkd","monitor_query":"Mark Zuckerberg makes a new public prediction with a timeline about AI agents or superintelligence"},{"id":"benioff","name":"Marc Benioff","role":"CEO, Salesforce","handle":"@Benioff","monitor_query":"Marc Benioff makes a new public prediction with a timeline about AI agents"},{"id":"huang","name":"Jensen Huang","role":"CEO, Nvidia","handle":"@nvidia","monitor_query":"Jensen Huang makes a new public prediction with a timeline about AI or AGI"},{"id":"hassabis","name":"Demis Hassabis","role":"CEO, Google DeepMind","handle":"@demishassabis","monitor_query":"Demis Hassabis makes a new public prediction with a timeline about AGI or AI capabilities"},{"id":"suleyman","name":"Mustafa Suleyman","role":"CEO, Microsoft AI","handle":"@mustafasuleyman","monitor_query":null}],"predictions":[{"id":"musk-million-robotaxis-2020","person":"musk","company":"tesla","claim":"Over a million Tesla robotaxis on the road in 2020.","quote":"next year for sure, we'll have over a million robotaxis on the road","said_on":"2019-04-22","where":"Tesla Autonomy Day","said_source":{"label":"CNBC","url":"https://www.cnbc.com/2019/04/22/elon-musk-says-tesla-robotaxis-will-hit-the-market-next-year.html"},"deadline":"2020-12-31","deadline_label":"End of 2020","status":"missed","resolved_on":"2020-12-31","self_reported":false,"evidence":[{"date":"2019-04-22","text":"On the same stage, Musk told investors that he is sometimes late but gets it done.","label":"NBC News","url":"https://www.nbcnews.com/business/autos/musk-claims-tesla-will-have-1-million-robotaxis-roads-next-n997416"},{"date":"2020-12-12","text":"With the year almost over, Tesla was running no robotaxi service anywhere.","label":"The Drive","url":"https://www.thedrive.com/news/38129/elon-musk-promised-1-million-tesla-robotaxis-by-the-end-of-2020-where-are-they"},{"date":"2026-02-16","text":"Tesla's first robotaxi service launched in Austin in June 2025. Eight months later it had about 42 cars.","label":"Electrek","url":"https://electrek.co/2026/02/16/tesla-robotaxi-status-check-8-months-in/"}],"reasoning":"The deadline was the end of 2020. No Tesla robotaxi service existed then, let alone a million cars. The first service started four and a half years later.","monitor_query":null},{"id":"musk-robotaxi-half-us-2025","person":"musk","company":"tesla","claim":"Tesla robotaxi service available to half the US population by the end of 2025.","quote":"probably half the population of the U.S. by the end of the year","said_on":"2025-07-23","where":"Tesla Q2 2025 earnings call","said_source":{"label":"CleanTechnica","url":"https://cleantechnica.com/2025/12/16/tesla-vs-waymo-continued-elon-musks-big-2025-robotaxi-miss/"},"deadline":"2025-12-31","deadline_label":"End of 2025","status":"missed","resolved_on":"2025-12-31","self_reported":false,"evidence":[{"date":"2025-07-23","text":"On the same call he added a condition: 'assuming we have regulatory approvals.'","label":"CleanTechnica","url":"https://cleantechnica.com/2025/12/16/tesla-vs-waymo-continued-elon-musks-big-2025-robotaxi-miss/"},{"date":"2025-12-31","text":"At year end, Tesla's service operated in Austin and the San Francisco Bay Area.","label":"InsideEVs","url":"https://insideevs.com/news/783157/musk-promises-2025-eoy-robotaxis/"},{"date":"2026-02-16","text":"A status check found none of the 2025 goals were met: 500 cars in Austin, half the US covered, unsupervised rides, and 8 to 10 cities.","label":"Electrek","url":"https://electrek.co/2026/02/16/tesla-robotaxi-status-check-8-months-in/"}],"reasoning":"Two metro areas is far short of half the US population. Allowing for the regulatory condition doesn't close a gap that size.","monitor_query":null},{"id":"musk-smarter-than-any-human-2025","person":"musk","company":"xai","claim":"AI smarter than any single human around the end of 2025.","quote":"smarter than any one human probably around the end of next year","said_on":"2024-04-08","where":"Interview with Nicolai Tangen on X","said_source":{"label":"Fortune","url":"https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/"},"deadline":"2025-12-31","deadline_label":"Around end of 2025","status":"unclear","resolved_on":null,"self_reported":false,"evidence":[{"date":"2024-04-08","text":"In the same interview he predicted AI would be smarter than all humans combined within five years.","label":"Fortune","url":"https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/"}],"reasoning":"The deadline has passed, but there is no agreed test for 'smarter than any one human', so we don't grade it. His hedges ('my guess', 'probably') are part of the claim. The five-year version comes due in 2029.","monitor_query":null},{"id":"altman-research-intern-2026","person":"altman","company":"openai","claim":"An intern-level automated AI research assistant at OpenAI by September 2026.","quote":"an intern-level AI research assistant","said_on":"2025-10-28","where":"OpenAI livestream","said_source":{"label":"TechCrunch","url":"https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"},"deadline":"2026-09-30","deadline_label":"September 2026","status":"hit","resolved_on":"2026-09-06","self_reported":true,"evidence":[{"date":"2025-10-30","text":"Altman described it as an internal goal and wrote that OpenAI 'may totally fail at this goal.'","label":"Gigazine","url":"https://gigazine.net/gsc_news/en/20251030-openai-ai-research/"},{"date":"2026-09-06","text":"OpenAI said it had reached the goal by its own measurements. It defined the intern as a system that does well-defined research tasks under human direction.","label":"eWeek","url":"https://www.eweek.com/news/openai-ai-research-intern-agent-workdays/"}],"reasoning":"OpenAI announced on time that it met its own goal, so this is a hit. It's marked self-reported because OpenAI wrote the definition and did the measuring, and we found no independent check.","monitor_query":null},{"id":"altman-ai-researcher-2028","person":"altman","company":"openai","claim":"A true automated AI researcher at OpenAI by March 2028.","quote":"by March 2028, we have a legitimate AI researcher","said_on":"2025-10-28","where":"OpenAI livestream","said_source":{"label":"TechCrunch","url":"https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"},"deadline":"2028-03-31","deadline_label":"March 2028","status":"open","resolved_on":null,"self_reported":false,"evidence":[{"date":"2026-09-06","text":"Announcing the research intern, OpenAI said it was making 'strong progress' toward this goal.","label":"Engadget","url":"https://engadget.com/2251859/openai-says-it-reached-its-goal-of-creating-an-automated-research-intern/"}],"reasoning":"Not due until March 2028. A Telem monitor watches for an announcement or reporting either way.","monitor_query":"OpenAI announces it has built a fully automated AI researcher"},{"id":"amodei-90-percent-code","person":"amodei","company":"anthropic","claim":"AI writing 90% of code within 3 to 6 months.","quote":"3 to 6 months, where AI is writing 90% of the code","said_on":"2025-03-10","where":"Council on Foreign Relations","said_source":{"label":"Fortune","url":"https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/"},"deadline":"2025-09-10","deadline_label":"Sept 2025 (6 months)","status":"partly","resolved_on":"2025-09-10","self_reported":false,"evidence":[{"date":"2025-03-10","text":"In the same answer he said that in 12 months 'we may be' in a world where AI writes essentially all code.","label":"Fortune","url":"https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/"},{"date":null,"text":"Six months on, enterprises were using more AI-written code, but nothing like 90% across the industry.","label":"ITPro","url":"https://www.itpro.com/technology/artificial-intelligence/anthropic-ceo-dario-amodei-ai-generated-code","date_label":"Late 2025"},{"date":null,"text":"Amodei said 90% held on many Anthropic teams, 'not uniformly.' An outside analysis estimated the company-wide figure nearer 50%.","label":"Redwood Research","url":"https://blog.redwoodresearch.org/p/is-90-of-code-at-anthropic-being","date_label":"Late 2025"}],"reasoning":"At the six-month mark, 90% was true on some teams at Anthropic but not company-wide or across the industry. That's a narrower version of the claim, so it gets partly.","monitor_query":null},{"id":"amodei-entry-level-jobs","person":"amodei","company":"anthropic","claim":"AI could wipe out half of entry-level white-collar jobs and push unemployment to 10 to 20% within 1 to 5 years.","quote":"half of all entry-level white-collar jobs","said_on":"2025-05-28","where":"Axios interview","said_source":{"label":"Axios","url":"https://axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic"},"deadline":"2030-05-28","deadline_label":"By May 2030 (1–5 years)","status":"open","resolved_on":null,"self_reported":false,"evidence":[{"date":"2025-05-29","text":"Economists quoted in response doubted the timeline, noting that AI chatbots had not yet shown up in employment data.","label":"The Register","url":"https://theregister.com/2025/05/29/anthropic_ceo_ai_job_threat/"},{"date":null,"text":"At Davos, Demis Hassabis said he didn't think it would happen that fast.","label":"Towards AI","url":"https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1","date_label":"Jan 2026"}],"reasoning":"Due by May 2030. He framed it as something that 'could' happen. The grade will rest on official unemployment and hiring data, not headlines.","monitor_query":"New official data shows US unemployment or entry-level white-collar employment changing because of AI"},{"id":"zuckerberg-midlevel-engineer-2025","person":"zuckerberg","company":"meta","claim":"Meta and others would have an AI that works like a mid-level engineer who writes code, in 2025.","quote":"a sort of mid-level engineer at your company that can write code","said_on":"2025-01-10","where":"The Joe Rogan Experience","said_source":{"label":"ITPro","url":"https://www.itpro.com/software/development/a-sign-of-things-to-come-in-software-development-mark-zuckerberg-says-ai-will-be-doing-the-work-of-mid-level-engineers-this-year-and-hes-not-the-only-big-tech-exec-predicting-the-end-of-the-profession"},"deadline":"2025-12-31","deadline_label":"During 2025 ('probably')","status":"missed","resolved_on":"2025-12-31","self_reported":false,"evidence":[{"date":"2025-04-29","text":"He made a related prediction to Dwarkesh Patel: AI agents would write most of Meta's code within 12 to 18 months.","label":"Engadget","url":"https://engadget.com/ai/mark-zuckerberg-predicts-ai-will-write-most-of-metas-code-within-12-to-18-months-213851646.html"},{"date":"2026-07-02","text":"At an internal town hall he said agent development 'hasn't really accelerated in the way that we expected.'","label":"The Next Web","url":"https://thenextweb.com/news/zuckerberg-meta-ai-agent-progress-slower-than-expected"}],"reasoning":"We found no public evidence that Meta had an AI doing mid-level engineering work in 2025, and by mid-2026 Zuckerberg said agent progress was behind his own expectations. He said 'probably', but the year passed without it.","monitor_query":null},{"id":"benioff-billion-agents","person":"benioff","company":"salesforce","claim":"One billion Agentforce AI agents deployed within a year, by the end of 2025.","quote":"a billion agents with our customers in the next 12 months","said_on":"2024-09-20","where":"Dreamforce 2024 coverage","said_source":{"label":"Fortune","url":"https://fortune.com/2024/09/20/salesforce-ceo-marc-benioff-ai-agents-dreamforce/"},"deadline":"2025-12-31","deadline_label":"End of 2025","status":"unclear","resolved_on":null,"self_reported":false,"evidence":[{"date":"2025-06-30","text":"Salesforce said it was on track for a billion agents by year end, with about 5,000 customers using them.","label":"Demand Gen Report","url":"https://www.demandgenreport.com/industry-news/news-brief/salesforces-benioff-everything-has-changed-with-ai/49816/"},{"date":"2026-02-26","text":"Full-year results reported 2.4 billion 'agentic work units' and $800M in Agentforce annual revenue, but no count of deployed agents.","label":"Mi3","url":"https://www.mi-3.com.au/26-02-2026/salesforce-starts-counting-ai-work-not-hype-24bn-agentic-work-units-20-trillion-tokens"}],"reasoning":"Work units count tasks, not agents, and Salesforce hasn't published a deployed-agent number to check against the goal. Without that number we can't call it either way.","monitor_query":"Salesforce reports the total number of AI agents deployed on Agentforce"},{"id":"huang-pass-every-test","person":"huang","company":"nvidia","claim":"AI will do well on every test you can think of within five years, if AGI is defined that way.","quote":"in five years time, we'll do well on every single one","said_on":"2024-03-01","where":"Stanford SIEPR Economic Summit","said_source":{"label":"Fox Business","url":"https://www.foxbusiness.com/technology/nvidia-ceo-jensen-huang-says-ai-could-pass-most-human-tests-5-years"},"deadline":"2029-03-01","deadline_label":"March 2029","status":"open","resolved_on":null,"self_reported":false,"evidence":[{"date":"2024-03-19","text":"At GTC he narrowed it to a defined set of tests where software does 'maybe 8% better than most people.'","label":"TechCrunch","url":"https://techcrunch.com/2024/03/19/agi-and-hallucinations/amp/"}],"reasoning":"Due March 2029. It will be graded against his own framing: strong scores on a broad set of human exams, not a general AGI claim.","monitor_query":null},{"id":"hassabis-agi-5-10-years","person":"hassabis","company":"google-deepmind","claim":"AGI will start to emerge in the next five to ten years.","quote":"over the next five to 10 years","said_on":"2025-03-17","where":"Briefing at DeepMind, London","said_source":{"label":"NBC News","url":"https://www.nbcnews.com/business/business-news/ai-can-match-humans-task-will-five-10-years-google-deepmind-ceo-says-rcna196771"},"deadline":"2030-03-17","deadline_label":"2030–2035 (earliest end shown)","status":"open","resolved_on":null,"self_reported":false,"evidence":[{"date":"2025-12-04","text":"He repeated it: 'I think we're like 5 to 10 years away.'","label":"Axios","url":"https://www.axios.com/2025/12/05/ai-deepmind-hassabis-gemini"},{"date":null,"text":"At Davos he put it at a 50% chance by 2030.","label":"Towards AI","url":"https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1","date_label":"Jan 2026"},{"date":"2026-05-26","text":"After Google I/O he said AGI could arrive in four years or sooner.","label":"Axios","url":"https://www.axios.com/2026/05/26/deepmind-ceo-demis-hassabis"}],"reasoning":"The window runs from 2030 to 2035, and the countdown uses the early end. His estimates have been getting slightly earlier over time.","monitor_query":null},{"id":"suleyman-white-collar-2027","person":"suleyman","company":"microsoft","claim":"Most tasks in computer-based white-collar work fully automated by AI within 12 to 18 months.","quote":"most of those tasks will be fully automated by an AI","said_on":"2026-02-11","where":"Financial Times interview","said_source":{"label":"Business Insider","url":"https://www.businessinsider.com/microsoft-ai-ceo-mustafa-suleyman-white-collar-tasks-automation-prediction-2026-2"},"deadline":"2027-08-11","deadline_label":"Aug 2027 (18 months)","status":"open","resolved_on":null,"self_reported":false,"evidence":[{"date":"2026-06-09","text":"He said he meant tasks, not jobs, and that automating tasks does not mean a role goes away.","label":"The Verge","url":"https://www.theverge.com/tech/946879/microsoft-mustafa-suleyman-ai-white-collar-jobs"},{"date":"2026-12-07","text":"He gave a looser forecast: AI beats humans on 'many, if not most' digital knowledge tasks, likely in 2027 and certainly by 2028.","label":"Fortune","url":"https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"}],"reasoning":"Due August 2027, at the long end of his range. We'll grade the original claim, which was that most tasks would be fully automated, not the softer December version.","monitor_query":null}]}</script>
+<script type="application/json" id="assets">{"people":{"musk":"images/people/musk.jpg","altman":"images/people/altman.webp","amodei":"images/people/amodei.jpg","zuckerberg":"images/people/zuckerberg.webp","benioff":"images/people/benioff.webp","huang":"images/people/huang.jpg","hassabis":"images/people/hassabis.jpg","suleyman":"images/people/suleyman.jpg"},"logos":{"tesla":"images/logos/tesla.png","xai":"images/logos/xai.png","openai":"images/logos/openai.png","anthropic":"images/logos/anthropic.png","meta":"images/logos/meta.png","salesforce":"images/logos/salesforce.png","nvidia":"images/logos/nvidia.png","google-deepmind":"images/logos/google-deepmind.png","microsoft":"images/logos/microsoft.png"},"telem":"images/logos/telem.png"}</script>
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = s => s ? day(s).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : '';
+  const left = p => Math.round((day(p.deadline) - TODAY) / 864e5);
+  const LABEL = {hit: 'Hit', partly: 'Partly', missed: 'Missed', unclear: "Can't call", open: 'Still open'};
+  const ASSETS = JSON.parse(document.getElementById('assets').textContent);
+  let DATA = JSON.parse(document.getElementById('seed').textContent);
+  let view = 'all', who = '';
+
+  const TINTS = ['#3d5a80', '#7a4b8c', '#2f6f62', '#8c5a2b', '#5b6b2f', '#8c3b4a', '#40617a', '#6b4f3a'];
+  const tint = id => TINTS[Math.max(0, DATA.people.findIndex(p => p.id === id)) % TINTS.length];
+  const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
+  const avatar = p => ASSETS.people[p.id]
+    ? `<img class="av" src="${esc(ASSETS.people[p.id])}" alt="${esc(p.name)}" loading="lazy" width="52" height="52">`
+    : `<span class="av fb" style="background:${tint(p.id)}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+  // Logos sit on a white chip so dark marks stay visible in dark mode. Wordmarks that already
+  // spell the name (listed in WORDMARKS) appear alone; symbols get the company name beside them.
+  const WORDMARKS = new Set(['google-deepmind']);
+  const logo = c => !c ? '' : ASSETS.logos[c.id]
+    ? (WORDMARKS.has(c.id)
+        ? `<span class="logo word"><img src="${esc(ASSETS.logos[c.id])}" alt="${esc(c.name)}" loading="lazy"></span>`
+        : `<span class="logo"><img src="${esc(ASSETS.logos[c.id])}" alt="" loading="lazy">${esc(c.name)}</span>`)
+    : `<span class="logo text">${esc(c.name)}</span>`;
+
+  function badge(p) {
+    if (p.status === 'open') {
+      const n = left(p);
+      return `<span class="badge open">Still open <small>${n > 0 ? n.toLocaleString('en-US') + ' days left' : 'due now'}</small></span>`;
+    }
+    return `<span class="badge ${esc(p.status)}">${esc(LABEL[p.status])}${p.self_reported ? ' <small>self-reported</small>' : ''}</span>`;
+  }
+
+  function card(p, people, companies) {
+    const per = people[p.person] || {id: p.person, name: p.person, role: ''};
+    const result = p.status === 'open' ? `<small>Result</small><strong>Due ${esc(fmt(p.deadline))}</strong>`
+      : `<small>Result</small><strong>${esc(LABEL[p.status])}</strong>${p.resolved_on ? `<small>${esc(fmt(p.resolved_on))}</small>` : ''}`;
+    const ev = (p.evidence || []).map(e => `<li><time>${esc(e.date_label || fmt(e.date))}</time><p>${esc(e.text)} <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.label)} ↗</a></p></li>`).join('');
+    return `<article class="case" id="${esc(p.id)}">
+      <div class="claimside">
+        <div class="by">${avatar(per)}<div><b>${esc(per.name)}</b><small>${esc(per.role)}</small></div>${logo(companies[p.company])}</div>
+        <blockquote>“${esc(p.quote || p.claim)}”</blockquote>
+        <p class="claim">${esc(p.claim)}</p>
+        <ol class="track">
+          <li><small>Said</small><strong>${esc(fmt(p.said_on))}</strong><small>${esc(p.where)}${p.said_source ? ` · <a href="${esc(p.said_source.url)}" target="_blank" rel="noopener">${esc(p.said_source.label)} ↗</a>` : ''}</small></li>
+          <li><small>Deadline</small><strong>${esc(p.deadline_label)}</strong></li>
+          <li>${result}</li>
+        </ol>
+      </div>
+      <div class="ruleside">
+        ${badge(p)}
+        <div><h3>What happened</h3>${ev ? `<ol class="tl">${ev}</ol>` : '<p class="none">Nothing on record yet.</p>'}</div>
+        <div class="call"><h3>Our call</h3><p>${esc(p.reasoning)}</p></div>
+      </div>
+    </article>`;
+  }
+
+  // ---- animated background: pulses running along a 32px grid, falling characters, grid points that light up
+  // near the pointer. It sits behind everything and stays still for visitors who prefer reduced motion.
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const cv = document.getElementById('field'), cx = cv.getContext('2d'), G = 32, GLYPHS = '0123456789ABCDEF<>*#=+';
+    const BLUE = '126,166,255', RUST = '229,138,108', DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const pick = a => a[Math.random() * a.length | 0];
+    let w = 0, h = 0, pulses = [], rain = [], flashes = [], mx = -999, my = -999, last = 0;
+    const pulse = () => ({x: (Math.random() * w / G | 0) * G, y: (Math.random() * h / G | 0) * G, d: Math.random() * 4 | 0, gone: 0,
+      v: 90 + Math.random() * 170, len: 110 + Math.random() * 170, c: Math.random() < .28 ? RUST : BLUE, path: []});
+    const drop = x => ({x, y: -Math.random() * h * 1.5, v: 45 + Math.random() * 90, n: 8 + Math.random() * 14 | 0, s: Array.from({length: 22}, () => pick(GLYPHS))});
+    const size = () => {
+      const r = Math.min(2, devicePixelRatio || 1);
+      if (w === innerWidth && Math.abs(h - innerHeight) < 120) return; // ignore phone address bars sliding away
+      w = innerWidth; h = innerHeight; cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0);
+      pulses = Array.from({length: Math.min(46, 8 + w * h / 34000 | 0)}, pulse);
+      rain = Array.from({length: Math.ceil(w / G / 1.6)}, (_, i) => drop(Math.round(i * 1.6) * G + 11));
+    };
+    const step = (p, dt) => {
+      let go = p.v * dt;
+      while (go > 0) {
+        const [dx, dy] = DIRS[p.d], m = Math.min(go, G - p.gone);
+        p.x += dx * m; p.y += dy * m; p.gone += m; go -= m;
+        if (p.gone >= G - .001) {
+          p.gone = 0; p.x = Math.round(p.x / G) * G; p.y = Math.round(p.y / G) * G;
+          if (Math.random() < .3) { p.d = (p.d + (Math.random() < .5 ? 1 : 3)) % 4; p.path.unshift([p.x, p.y]); flashes.push({x: p.x, y: p.y, a: 1, c: p.c}); }
+        }
+      }
+      if (p.x < -p.len || p.y < -p.len || p.x > w + p.len || p.y > h + p.len) Object.assign(p, pulse());
+    };
+    const trail = p => {
+      let x = p.x, y = p.y, left = p.len, i = 0;
+      cx.lineWidth = 1.5;
+      for (; left > 0; i++) {
+        const [nx, ny] = p.path[i] || [x - DIRS[p.d][0] * left, y - DIRS[p.d][1] * left];
+        const seg = Math.abs(nx - x) + Math.abs(ny - y), m = Math.min(seg, left), k = seg ? m / seg : 0, ex = x + (nx - x) * k, ey = y + (ny - y) * k;
+        if (seg) {
+          const g = cx.createLinearGradient(x, y, ex, ey);
+          g.addColorStop(0, `rgba(${p.c},${.6 * left / p.len})`); g.addColorStop(1, `rgba(${p.c},${.6 * (left - m) / p.len})`);
+          cx.strokeStyle = g; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(ex, ey); cx.stroke();
+        }
+        left -= m; x = nx; y = ny;
+        if (!p.path[i]) break;
+      }
+      p.path.length = Math.min(p.path.length, i + 1);
+      cx.fillStyle = `rgba(${p.c},.95)`; cx.fillRect(p.x - 2, p.y - 2, 4, 4);
+    };
+    const frame = now => {
+      requestAnimationFrame(frame);
+      if (now - last < 30) return;
+      const dt = Math.min(.1, (now - last) / 1000); last = now;
+      cx.clearRect(0, 0, w, h);
+      cx.font = '13px "JetBrains Mono",monospace';
+      for (const d of rain) {
+        d.y += d.v * dt;
+        if (Math.random() < .12) d.s[Math.random() * d.n | 0] = pick(GLYPHS);
+        const row = Math.floor(d.y / 18);
+        for (let i = 0; i < d.n; i++) {
+          const y = (row - i) * 18; if (y < -18 || y > h + 18) continue;
+          cx.fillStyle = `rgba(${BLUE},${(i ? .2 : .42) * (1 - i / d.n)})`;
+          cx.fillText(d.s[(row - i + 2200) % 22], d.x, y);
+        }
+        if ((row - d.n) * 18 > h) Object.assign(d, drop(d.x));
+      }
+      for (const p of pulses) { step(p, dt); trail(p); }
+      flashes = flashes.filter(s => (s.a -= dt * 1.8) > 0);
+      for (const s of flashes) { const z = 4 + (1 - s.a) * 12; cx.strokeStyle = `rgba(${s.c},${s.a * .6})`; cx.lineWidth = 1; cx.strokeRect(s.x - z / 2, s.y - z / 2, z, z); }
+      const R = 170;
+      for (let x = Math.ceil((mx - R) / G) * G; x < mx + R; x += G) for (let y = Math.ceil((my - R) / G) * G; y < my + R; y += G) {
+        const a = 1 - Math.hypot(x - mx, y - my) / R; if (a <= 0) continue;
+        cx.strokeStyle = `rgba(${BLUE},${a * .8})`; cx.lineWidth = 1; cx.beginPath();
+        cx.moveTo(x - 5, y); cx.lineTo(x + 5, y); cx.moveTo(x, y - 5); cx.lineTo(x, y + 5); cx.stroke();
+      }
+    };
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive: true});
+    document.documentElement.addEventListener('pointerleave', () => { mx = my = -999; });
+    requestAnimationFrame(frame);
+  }
+
+  function render() {
+    const people = Object.fromEntries(DATA.people.map(p => [p.id, p]));
+    const companies = Object.fromEntries((DATA.companies || []).map(c => [c.id, c]));
+    const all = DATA.predictions;
+
+    const sel = document.getElementById('who');
+    if (sel.options.length === 1) sel.insertAdjacentHTML('beforeend', DATA.people.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));
+
+    const mine = all.filter(p => !who || p.person === who);
+    const ruled = mine.filter(p => p.status !== 'open').sort((a, b) => b.deadline.localeCompare(a.deadline));
+    const open = mine.filter(p => p.status === 'open').sort((a, b) => a.deadline.localeCompare(b.deadline));
+    const sec = (title, sub, list) => `<section class="sec"><h2>${title}</h2><p>${sub}</p>${list.length ? list.map(p => card(p, people, companies)).join('') : '<p class="empty">None for this person yet.</p>'}</section>`;
+    let html = '';
+    if (view !== 'open') html += sec(`Ruled <span style="color:var(--mute)">${ruled.length}</span>`, 'The deadline has passed. Most recent deadlines first.', ruled);
+    if (view !== 'ruled') html += sec(`Still open <span style="color:var(--mute)">${open.length}</span>`, 'Not due yet. Soonest deadline first.', open);
+    document.getElementById('main').innerHTML = html;
+    document.getElementById('said').textContent = `Predictions shown: ${(view === 'open' ? 0 : ruled.length) + (view === 'ruled' ? 0 : open.length)}`;
+    document.getElementById('updated').textContent = `Last updated ${fmt(DATA.updated)}`;
+  }
+
+  document.getElementById('seg').addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    view = b.dataset.v;
+    document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  document.getElementById('who').addEventListener('change', e => { who = e.target.value; render(); });
+  if (ASSETS.telem) document.querySelector('.built i').outerHTML = `<img src="${esc(ASSETS.telem)}" alt="" style="height:22px;width:auto">`;
+  render();
+  // Approved rulings and new predictions come from the API once deployed; the baked-in data covers the rest.
+  fetch('/api/predictions').then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.predictions) { DATA = {...d, companies: d.companies || DATA.companies}; render(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); }
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
