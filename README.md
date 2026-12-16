@@ -79,4 +79,4 @@ Telem documents the change envelope but not the exact shape of `after`, so `lib/
 | Can't call | The deadline passed, but there's no agreed test or the numbers were never reported. |
 | Open | The deadline hasn't arrived yet. |
 
-House rules: grade the claim as it was said, hedges included. Every row needs a date and a public source. Quotes stay under 15 words. Treat every company the same way. Corrections with a link get priority.
+House rules: grade the claim as it was said, hedges included. Every row needs a date and a public source. Quotes stay under 15 words. Treat every company the same way.
